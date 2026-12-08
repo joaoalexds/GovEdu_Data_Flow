@@ -66,3 +66,15 @@ FROM gastos_governo_db.gastos_ensino_superior
 GROUP BY(ano_mes)
 ORDER BY(mes) ASC
 LIMIT 12;
+
+-- Quais são os 10 órgãos superiores que mais gastaram e qual o percentual de cada um?
+SELECT
+    nome_orgao_superior AS orgao_superior,
+    SUM(valor_empenhado) AS total_empenhado,
+    ROUND(
+        (SUM(valor_empenhado) / (SELECT SUM(valor_empenhado) FROM gastos_governo_db.gastos_ensino_superior)) * 100, 2
+    ) AS porcentagem
+FROM gastos_governo_db.gastos_ensino_superior
+GROUP BY nome_orgao_superior
+ORDER BY total_empenhado DESC
+LIMIT 10;
